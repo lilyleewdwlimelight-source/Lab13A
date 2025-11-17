@@ -1,0 +1,41 @@
+import java.util.Scanner;
+
+public class LabGradeCalculator {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String repeat = "Y";
+
+        while (repeat.equalsIgnoreCase("Y")) {
+            float sum = 0;
+            float lowest = 100; // Max possible grade
+            float grade;
+
+            System.out.println("Enter your lab grades:");
+
+            for (int i = 1; i <= 13; i++) {
+                System.out.print("Lab " + i + ": ");
+                grade = scanner.nextFloat();
+                sum += grade;
+
+                if (grade < lowest) {
+                    lowest = grade; // Keep track of lowest grade
+                }
+            }
+
+            // Calculate averages
+            float average = sum / 13;
+            float averageWithPolicy = (sum - lowest) / 12;
+
+            System.out.println("The lowest lab grade was: " + lowest);
+            System.out.println("Your lab grade average is " + average);
+            System.out.println("Your lab grade average after policy is " + averageWithPolicy);
+
+            // Ask user if they want to repeat
+            System.out.print("Do you want to try again? (Y/N): ");
+            repeat = scanner.next();
+        }
+
+        System.out.println("Thank you for using the Lab Grade Calculator!");
+        scanner.close();
+    }
+}
